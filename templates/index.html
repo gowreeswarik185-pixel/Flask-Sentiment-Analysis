@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Analyzer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            padding: 32px;
+            width: 100%;
+            max-width: 520px;
+        }
+        h1 { margin-top: 0; font-size: 1.5rem; color: #222; }
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 14px;
+            background: #4a63e7;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button:hover { background: #3a4fc9; }
+        .result {
+            margin-top: 26px;
+            padding: 18px;
+            border-radius: 8px;
+            background: #f9fafc;
+            border-left: 5px solid #4a63e7;
+        }
+        .label { font-weight: bold; font-size: 1.2rem; }
+        .Positive { color: #1a9e5c; }
+        .Negative { color: #d64545; }
+        .Neutral  { color: #8a8f98; }
+        .score-row { margin-top: 8px; color: #444; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Text Sentiment Analyzer</h1>
+        <form method="POST">
+            <textarea name="user_text" placeholder="Type or paste text here...">{{ result.text if result else '' }}</textarea><br>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <div class="label {{ result.label }}">{{ result.label }}</div>
+            <div class="score-row">Polarity: {{ result.polarity }} (-1 = very negative, +1 = very positive)</div>
+            <div class="score-row">Subjectivity: {{ result.subjectivity }} (0 = objective, 1 = subjective)</div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
